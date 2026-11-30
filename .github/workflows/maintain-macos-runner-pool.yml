@@ -5,6 +5,13 @@ on:
     - cron: '2-59/5 * * * *'
   workflow_dispatch:
     inputs:
+      provider:
+        description: macOS runner provider
+        type: choice
+        options:
+          - blacksmith
+          - namespace
+        default: blacksmith
       dry-run:
         description: Inspect queued jobs without changing runners or launching hosts
         type: boolean
@@ -35,11 +42,11 @@ jobs:
       - name: Check out pinned runner controller
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 93e7705dda1dbdcc8e0a82b1e484d7a8a3bbc1cd
+          ref: ca211ec828664ad83d5a1a64133bbd15a09dc651
           persist-credentials: false
-      - name: Scale single-job Blacksmith macOS runners from the target queue
+      - name: Scale single-job macOS runners from the target queue
         env:
           GH_TOKEN: ${{ secrets.RUNNER_POOL_ADMIN_TOKEN }}
-          HOST_CAPACITY: '12'
+          HOST_PROVIDER: ${{ inputs.provider || 'blacksmith' }}
           DRY_RUN: ${{ inputs.dry-run || 'false' }}
         run: python3 scripts/managed_pool.py
