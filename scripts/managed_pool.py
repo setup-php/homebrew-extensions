@@ -1,4 +1,4 @@
-"""Launch single-job Namespace macOS hosts only for uncovered queued jobs."""
+"""Launch single-job macOS hosts only for uncovered queued jobs."""
 import collections
 import concurrent.futures
 import datetime

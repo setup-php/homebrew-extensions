@@ -7,19 +7,22 @@ TARGET = 'shivammathur/homebrew-extensions'
 PROFILES = {
     'macos15': {
         'prefix': 'runner-pool-hb-macos15-', 'arch': 'arm64', 'platform': 'macos-15-arm64',
-        'image': 'nscloud-macos-sequoia-stable-arm64-4x7',
+        'image': 'blacksmith-6vcpu-macos-15',
+        'namespace_image': 'nscloud-macos-sequoia-stable-arm64-4x7',
         'labels': ('macos-15', 'macos-15-arm64'), 'system': 'macOS',
         'workflow': 'managed-runner.yml', 'limit': 12,
     },
     'macos26': {
         'prefix': 'runner-pool-hb-macos26-', 'arch': 'arm64', 'platform': 'macos-26',
-        'image': 'nscloud-macos-tahoe-arm64-4x7',
+        'image': 'blacksmith-6vcpu-macos-26',
+        'namespace_image': 'nscloud-macos-tahoe-arm64-4x7',
         'labels': ('macos-26', 'macos-26-arm64'), 'system': 'macOS',
         'workflow': 'managed-runner.yml', 'limit': 12,
     },
     'xcode27': {
         'prefix': 'runner-pool-hb-xcode27-', 'arch': 'arm64', 'platform': 'xcode-27',
-        'image': 'nscloud-macos-goldengate-arm64-4x7',
+        'image': 'blacksmith-6vcpu-macos-27',
+        'namespace_image': 'nscloud-macos-goldengate-arm64-4x7',
         'labels': ('xcode-27', 'macos-27', 'macos-27-arm64'), 'system': 'macOS',
         'workflow': 'managed-runner.yml', 'limit': 12,
     },

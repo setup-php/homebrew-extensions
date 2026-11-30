@@ -7,7 +7,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import managed_pool as controller
 from managed_profiles import PROFILES, identify, labels, validate
-from managed_runner import validate_namespace_shape
+from managed_runner import validate_shape
 
 
 class ManagedMacOSTests(unittest.TestCase):
@@ -17,12 +17,25 @@ class ManagedMacOSTests(unittest.TestCase):
             'macos26': 'nscloud-macos-tahoe-arm64-4x7',
             'xcode27': 'nscloud-macos-goldengate-arm64-4x7',
         }
-        self.assertEqual({key: PROFILES[key]['image'] for key in expected}, expected)
-        validate_namespace_shape(4, 7 * 1024 ** 3)
-        validate_namespace_shape(4, 7_000_000_000)
+        self.assertEqual({key: PROFILES[key]['namespace_image'] for key in expected}, expected)
+        image = expected['macos15']
+        validate_shape('macos15', image, 4, 7 * 1024 ** 3)
+        validate_shape('macos15', image, 4, 7_000_000_000)
         for cpus, memory in [(6, 7 * 1024 ** 3), (4, 4 * 1024 ** 3), (4, 14 * 1024 ** 3)]:
             with self.assertRaises(ValueError):
-                validate_namespace_shape(cpus, memory)
+                validate_shape('macos15', image, cpus, memory)
+
+    def test_blacksmith_images_match_os_and_allow_free_hardware_upgrades(self):
+        for key, major in [('macos15', 15), ('macos26', 26), ('xcode27', 27)]:
+            image = f'blacksmith-6vcpu-macos-{major}'
+            self.assertEqual(PROFILES[key]['image'], image)
+            validate_shape(key, image, 6, 24_000_000_000)
+            validate_shape(key, image, 12, 48 * 1024 ** 3)
+            for cpus, memory in [(4, 24 * 1024 ** 3), (6, 7 * 1024 ** 3)]:
+                with self.assertRaises(ValueError):
+                    validate_shape(key, image, cpus, memory)
+        with self.assertRaises(ValueError):
+            validate_shape('xcode27', PROFILES['macos26']['image'], 6, 24 * 1024 ** 3)
 
     def test_profiles_validate_native_os_and_architecture_before_registration(self):
         for key, version, expected in [

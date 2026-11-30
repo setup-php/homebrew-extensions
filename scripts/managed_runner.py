@@ -25,6 +25,16 @@ def validate_namespace_shape(cpu_count, memory_bytes):
         raise ValueError('Expected a Namespace 4-vCPU/7-GB macOS host')
 
 
+def validate_shape(key, image, cpu_count, memory_bytes):
+    profile = PROFILES[key]
+    if image == profile['namespace_image']:
+        validate_namespace_shape(cpu_count, memory_bytes)
+    elif image != profile['image']:
+        raise ValueError('Host image does not match the requested macOS profile')
+    elif cpu_count < 6 or memory_bytes < 24_000_000_000:
+        raise ValueError('Expected at least 6 vCPUs and 24 GB on the Blacksmith macOS host')
+
+
 def serve_job(directory, env, log, accept_seconds=ACCEPT_SECONDS, max_seconds=MAX_SECONDS):
     started = time.monotonic()
     process = None
@@ -78,7 +88,7 @@ def serve():
     if system == 'Darwin':
         cpus = int(subprocess.check_output(['sysctl', '-n', 'hw.ncpu'], text=True))
         memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True))
-        validate_namespace_shape(cpus, memory)
+        validate_shape(key, os.environ.pop('POOL_IMAGE'), cpus, memory)
         xcode = subprocess.check_output(['xcodebuild', '-version'], text=True).strip()
         if key == 'xcode27' and not re.match(r'Xcode 27(?:\.|\s)', xcode):
             raise ValueError('Expected Xcode 27 on the macOS 27 host')

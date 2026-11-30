@@ -15,10 +15,13 @@ on:
         required: true
         type: string
       image:
-        description: Namespace 4-vCPU/7-GB ARM64 host matching the runner profile
+        description: ARM64 macOS host matching the runner profile
         required: true
         type: choice
         options:
+          - blacksmith-6vcpu-macos-15
+          - blacksmith-6vcpu-macos-26
+          - blacksmith-6vcpu-macos-27
           - nscloud-macos-sequoia-stable-arm64-4x7
           - nscloud-macos-tahoe-arm64-4x7
           - nscloud-macos-goldengate-arm64-4x7
@@ -28,7 +31,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: nscloud-ubuntu-24.04-amd64-2x4
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +54,7 @@ jobs:
           python-version: '3.13'
       - name: Serve one job and stop the host
         env:
+          POOL_IMAGE: ${{ inputs.image }}
           POOL: ${{ inputs.pool }}
           RUNNER_REGISTRATION_TOKEN: ${{ secrets.RUNNER_REGISTRATION_TOKEN }}
         run: python scripts/managed_runner.py
