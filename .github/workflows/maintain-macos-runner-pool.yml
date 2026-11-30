@@ -35,9 +35,9 @@ jobs:
       - name: Check out pinned runner controller
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 174f2876719e3c003dc4221783e9d70c3e5a1037
+          ref: 93e7705dda1dbdcc8e0a82b1e484d7a8a3bbc1cd
           persist-credentials: false
-      - name: Scale single-job Namespace macOS runners from the target queue
+      - name: Scale single-job Blacksmith macOS runners from the target queue
         env:
           GH_TOKEN: ${{ secrets.RUNNER_POOL_ADMIN_TOKEN }}
           HOST_CAPACITY: '12'
