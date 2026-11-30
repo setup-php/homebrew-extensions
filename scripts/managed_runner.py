@@ -27,9 +27,9 @@ def validate_namespace_shape(cpu_count, memory_bytes):
 
 def validate_shape(key, image, cpu_count, memory_bytes):
     profile = PROFILES[key]
-    if image == profile['namespace_image']:
+    if image == profile['images']['namespace']:
         validate_namespace_shape(cpu_count, memory_bytes)
-    elif image != profile['image']:
+    elif image != profile['images']['blacksmith']:
         raise ValueError('Host image does not match the requested macOS profile')
     elif cpu_count < 6 or memory_bytes < 24_000_000_000:
         raise ValueError('Expected at least 6 vCPUs and 24 GB on the Blacksmith macOS host')
@@ -76,7 +76,7 @@ def serve():
     identity = identify(name)
     if identity is None:
         raise ValueError('Invalid managed runner name')
-    key, _ = identity
+    key, provider, _ = identity
     profile = PROFILES[key]
     if os.environ.pop('POOL_ARCH', profile['arch']) != profile['arch']:
         raise ValueError('Runner name does not match the selected architecture')
@@ -88,7 +88,10 @@ def serve():
     if system == 'Darwin':
         cpus = int(subprocess.check_output(['sysctl', '-n', 'hw.ncpu'], text=True))
         memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True))
-        validate_shape(key, os.environ.pop('POOL_IMAGE'), cpus, memory)
+        image = os.environ.pop('POOL_IMAGE')
+        if provider and image != profile['images'][provider]:
+            raise ValueError('Runner name does not match the selected provider')
+        validate_shape(key, image, cpus, memory)
         xcode = subprocess.check_output(['xcodebuild', '-version'], text=True).strip()
         if key == 'xcode27' and not re.match(r'Xcode 27(?:\.|\s)', xcode):
             raise ValueError('Expected Xcode 27 on the macOS 27 host')

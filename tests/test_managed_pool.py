@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import managed_pool as controller
 import managed_runner as runner
-from managed_profiles import PROFILES, labels
+from managed_profiles import HOST_LIMITS, PROFILES, identify, labels
 
 
 def name(key='macos15', slot=1):
@@ -111,7 +111,8 @@ class DemandPoolTests(unittest.TestCase):
             (f'repos/{controller.TARGET}/actions/runners/1', 'DELETE'),
             (f'repos/{controller.HOST}/environments/{name()}', 'DELETE'),
         ])
-        self.assertEqual(launch.call_args.args[0::2], (1, 'macos15'))
+        self.assertEqual(launch.call_args.args[2:], ('macos15', 'blacksmith'))
+        self.assertEqual(launch.call_args.args[0], 1)
 
     def test_finished_last_job_cleans_up_without_a_replacement(self):
         recent = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -131,7 +132,7 @@ class DemandPoolTests(unittest.TestCase):
         run = {'id': 10, 'display_title': 'Managed runner ' + name(), 'status': 'in_progress', 'created_at': old}
         api, launch = self.reconcile([run], [], [{'name': name(), 'created_at': old}], [job(1), job(2)])
         api.assert_called_once_with(f'repos/{controller.HOST}/actions/runs/10/cancel', 'POST')
-        self.assertEqual(launch.call_args.args[0::2], (2, 'macos15'))
+        self.assertEqual(launch.call_args.args[0], 2)
 
     def test_queue_read_failure_cannot_mutate_or_launch_anything(self):
         with patch.object(controller, 'pages', side_effect=[[], [], []]), \
@@ -149,11 +150,26 @@ class DemandPoolTests(unittest.TestCase):
         launch.assert_not_called()
 
     def test_invalid_capacity_cannot_launch_hosts(self):
-        for value in ('-1', '13'):
-            with patch.dict(controller.os.environ, {'HOST_CAPACITY': value}), patch.object(controller, 'pages') as pages:
-                with self.assertRaises(ValueError):
-                    controller.maintain()
-                pages.assert_not_called()
+        for provider, limit in HOST_LIMITS.items():
+            for value in (-1, limit + 1):
+                with patch.dict(controller.os.environ, {'HOST_PROVIDER': provider, 'HOST_CAPACITY': str(value)}), patch.object(controller, 'pages') as pages:
+                    with self.assertRaises(ValueError):
+                        controller.maintain()
+                    pages.assert_not_called()
+
+    def test_provider_budgets_and_exact_slots_are_independent(self):
+        jobs = [job(n) for n in range(50)]
+        for provider, limit in [('namespace', 12), ('blacksmith', 40)]:
+            other = 'blacksmith' if provider == 'namespace' else 'namespace'
+            busy = registration(busy=True)
+            busy['name'] = name().replace('-s1-', f'-{other}-s1-')
+            planned, _, _, deferred = controller.plan_launches({busy['name']}, [busy], jobs, limit, provider)
+            self.assertEqual(planned, [('macos15', n) for n in range(1, limit + 1)])
+            self.assertEqual(deferred['macos15'], 50 - limit)
+            for slot in (limit, limit + 1):
+                pool = name(slot=slot).replace(f'-s{slot}-', f'-{provider}-s{slot}-')
+                self.assertEqual(identify(pool), ('macos15', provider, slot) if slot == limit else None)
+        self.assertEqual(identify(name()), ('macos15', None, 1))
 
     def test_registration_secret_never_appears_in_dispatch_payload(self):
         calls = []
@@ -164,7 +180,7 @@ class DemandPoolTests(unittest.TestCase):
             controller.launch(12, datetime.datetime(2026, 11, 18, tzinfo=datetime.timezone.utc), 'macos26')
         self.assertEqual(command.call_args.kwargs['input'], b'private-registration')
         self.assertNotIn('private-registration', repr(calls))
-        self.assertEqual(calls[-1][2]['inputs']['image'], PROFILES['macos26']['image'])
+        self.assertEqual(calls[-1][2]['inputs']['image'], PROFILES['macos26']['images']['blacksmith'])
 
 
 class SingleJobRunnerTests(unittest.TestCase):
