@@ -8,21 +8,22 @@ class SnmpAT56 < AbstractPhpExtension
   init
   desc "Snmp PHP extension"
   homepage "https://github.com/php/php-src"
-  url "https://github.com/shivammathur/php-src-backports/archive/31b896540a30a5d170797a1171b04dd872b88c5b.tar.gz"
+  url "https://github.com/shivammathur/php-src-backports/archive/25fce28ca29c7bea677695e50c5ed52139122d20.tar.gz"
   version "5.6.40"
-  sha256 "8fabdeb0a133ab8ea9cb5e590030d824e7ae9ca7703c19a958c9628938d185d6"
+  sha256 "779061ac26e633a1fd52317531a8473bf89872408540ee708d8e3fa285a89538"
   revision 3
   head "https://github.com/php/php-src.git", branch: "master"
   license "PHP-3.01"
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    rebuild 3
-    sha256 cellar: :any, arm64_golden_gate: "d4cfc3110188e14017ad816fa4849f9ac3f41a3939ec11ce6c0f8566fff55f53"
-    sha256 cellar: :any, arm64_tahoe:       "3b5ce9dafb2f43dfeec5fda0285cbbdf2ca7f1747095c6f0be8ffeb43ada130b"
-    sha256 cellar: :any, arm64_sequoia:     "1b60abccb044399d026c372e5e39f855d86050e13f243b569c9ddeca41147348"
-    sha256 cellar: :any, arm64_linux:       "f1dddaa0e558121d1d01a0535f28bd8cb639f3b5c47e89fba36b73dc8b126aca"
-    sha256 cellar: :any, x86_64_linux:      "d7646d5390c6b5ecf0061279b332877618fb993a2ff696d6cb5fb98f678e9331"
+    rebuild 4
+    manifest_sha256 "7c078e2fcb7d1f14966625039274cbbc2b2a1dd34b0cbd7fe6626eb5ecd182e3"
+    sha256 cellar: :any, arm64_golden_gate: "546aa86f77dc608e88d1b3081617b4783267eecfbc162ec62dd8a5a4f4f031aa"
+    sha256 cellar: :any, arm64_tahoe:       "fe648d5320fb89f8dcac2a004d2209680f52bd336c48ca472048536ddbf0cf62"
+    sha256 cellar: :any, arm64_sequoia:     "6984fafc7bfd1aab096034f95c5961007b106060593db3b6227cdc992429418c"
+    sha256 cellar: :any, arm64_linux:       "4942ba87041ac35a921a1a3d96dcdd9632d4dbb2f06435c79c076d517ddf5c54"
+    sha256 cellar: :any, x86_64_linux:      "e074b01afef2b55fdba280bd0fb72656b6f8e9dc995966555789c943e5a4e3cb"
   end
 
   depends_on "net-snmp"

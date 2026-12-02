@@ -8,8 +8,8 @@ class ZstdAT81 < AbstractPhpExtension
   init
   desc "Zstd Extension for PHP"
   homepage "https://github.com/kjdev/php-ext-zstd"
-  url "https://pecl.php.net/get/zstd-0.18.0.tgz"
-  sha256 "223d0f77eb5a5e73cf5e7a0652dd8fde7ffdcc843e7f30eeb3998283dec847b9"
+  url "https://pecl.php.net/get/zstd-0.19.1.tgz"
+  sha256 "b280d9e9c146586648b0d4c14720220b9e1aaa1a3083a31ab1665784c90601d0"
   head "https://github.com/kjdev/php-ext-zstd.git", branch: "master"
   license "MIT"
 
@@ -20,13 +20,12 @@ class ZstdAT81 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "6abac00d51a404b24fc0b8a9175057cf8e9df7f3b5b19606b85d7fbd4b5387ab"
-    sha256 cellar: :any, arm64_tahoe:       "5887e400c5751f3cd570923e2ec4e9513519615cfa7e6c66de6c57e2ba066750"
-    sha256 cellar: :any, arm64_sequoia:     "3fd060d8e29a7babbd9ea0ed319b22a0f899b8205c27d9f0feaf96e047a7e34c"
-    sha256 cellar: :any, arm64_sonoma:      "95338a8f18e0437edc25ec34b8b8bf050a48606dc0c9b4b4f01727494c81b9f4"
-    sha256 cellar: :any, sonoma:            "7500ab005df4727f8a57e627db34fff95eba79b26ff37a773a9e1924e8501a89"
-    sha256 cellar: :any, arm64_linux:       "bfc3e103448e90f42a3c344555943c711df1a4ab9ff955ee2358dc0c32816bd1"
-    sha256 cellar: :any, x86_64_linux:      "90f7ed57d5218766c514f5f5b760a44fb50d9a18715cd01898210c91dfe7c64d"
+    manifest_sha256 "c1a38d1368852f88342c4dbfc3b28f222b3778ba5f041bb13d2d8273c145cec6"
+    sha256 cellar: :any, arm64_golden_gate: "48e47735414290dc8e93e17f9b4986f25c4c745c868497071b49bd9a4a22f9f3"
+    sha256 cellar: :any, arm64_tahoe:       "beeda8805acd0c533ec6084b0a6f6d8c695b38038f4ced68167f3fe5692149ef"
+    sha256 cellar: :any, arm64_sequoia:     "6fabb40a94e5fa08e3832c15c3a145e995d5a2c7a3be4e1c179b51d08331b1ee"
+    sha256 cellar: :any, arm64_linux:       "28ac68f3fd103b12eacf6e45132916be735d618c3fc418bf9bd1ac204a6369a3"
+    sha256 cellar: :any, x86_64_linux:      "5a18d4dfef040a3a414bb863077c312bfcce8643e79ac7903b289f7abbf3e908"
   end
 
   depends_on "zstd"

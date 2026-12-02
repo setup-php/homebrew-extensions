@@ -8,8 +8,8 @@ class ZstdAT84 < AbstractPhpExtension
   init
   desc "Zstd Extension for PHP"
   homepage "https://github.com/kjdev/php-ext-zstd"
-  url "https://pecl.php.net/get/zstd-0.18.0.tgz"
-  sha256 "223d0f77eb5a5e73cf5e7a0652dd8fde7ffdcc843e7f30eeb3998283dec847b9"
+  url "https://pecl.php.net/get/zstd-0.19.1.tgz"
+  sha256 "b280d9e9c146586648b0d4c14720220b9e1aaa1a3083a31ab1665784c90601d0"
   head "https://github.com/kjdev/php-ext-zstd.git", branch: "master"
   license "MIT"
 
@@ -20,13 +20,12 @@ class ZstdAT84 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "0cd6b4b3a5060dd0c5c4f7f1891320d58ebcd458accd1d11ccf5de450d64de8d"
-    sha256 cellar: :any, arm64_tahoe:       "fd6d7c9504ce5c9dfd89fcba25bda7980c79ab937c9827437c4adfc2c64ffa50"
-    sha256 cellar: :any, arm64_sequoia:     "baa572e14baee6b9b93b1223ae96a2332fe78486689b283368e37a628844331c"
-    sha256 cellar: :any, arm64_sonoma:      "22a206d903553f4e9b9c4ac096e815549ad17ee888ea1517e9e216db92ce1c17"
-    sha256 cellar: :any, sonoma:            "e4a9eecea716986ce7840511211d63ae67df52fbdeeaa83c8c5b58929eeaa25a"
-    sha256 cellar: :any, arm64_linux:       "e34780c30590c08d024be81248c9f8823e895e7858541bce17aa0bc5f8e71c0a"
-    sha256 cellar: :any, x86_64_linux:      "f7bd10591befad6bcc30305bd0731a8fb830700b52094179f4fce6faad68d172"
+    manifest_sha256 "bd72f1978c4d44fc71646e633fb951315dc0b046f8b114fc216eefb8d6ed73e5"
+    sha256 cellar: :any, arm64_golden_gate: "c821a63f342a28ce65bf51d3faf9ba9c20a634528391006b82303fcc2b5fcfcb"
+    sha256 cellar: :any, arm64_tahoe:       "b8889b81247da0cc7b82e0ea2480f3c5c622b498a9bf520bf3ad0f0b00e010dc"
+    sha256 cellar: :any, arm64_sequoia:     "2618545ecf2324900a56ececca2ff219490efcc39a872cec4d71c4d5b2676bfb"
+    sha256 cellar: :any, arm64_linux:       "7e8c8eb3c21eb55cedeb9f500f3af347231a2a4d73a1126cee76bd29417f4a77"
+    sha256 cellar: :any, x86_64_linux:      "1ad0dfa3c4d15c28a9c26211a091e7fa55b70f63a368d768a6c07381ac1dff59"
   end
 
   depends_on "zstd"

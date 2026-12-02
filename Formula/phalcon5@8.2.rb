@@ -8,8 +8,8 @@ class Phalcon5AT82 < AbstractPhpExtension
   init
   desc "Phalcon5 PHP extension"
   homepage "https://github.com/phalcon/cphalcon"
-  url "https://pecl.php.net/get/phalcon-5.23.0.tgz"
-  sha256 "34738f486ac6ade23b70c4b5b4d8292b5fda3b334ea119b6b35dbcfab24df50d"
+  url "https://pecl.php.net/get/phalcon-5.24.1.tgz"
+  sha256 "9f27d7655ec97d67aa1b7da708061cb3f64966e6cf2ae06fdc4cdc838f71b5c3"
   head "https://github.com/phalcon/cphalcon.git", branch: "master"
   license "BSD-3-Clause"
 
@@ -20,11 +20,12 @@ class Phalcon5AT82 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b11040e5ba155f0b9053aab3b61a1fccf95b55bc37c28ca8027141dac9dc8cf1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "642b247a20687855d9cfc96b435cbf455465d5ff85a2452c0d416e851859168f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d138c77f92afaf7f179c0d1e1338f3d476c18cdeb8c5e5016b48aa0e795d8f6d"
-    sha256 cellar: :any,                 arm64_linux:       "3aba1e50272cbe6515fc8d3bd817705dbc9a3e061ef214f145ecbd540617089c"
-    sha256 cellar: :any,                 x86_64_linux:      "5cb3e059ee96634743df1220849fbf57194ad973ad7d7c8d5ce4e6d487c7d4a1"
+    manifest_sha256 "3e97d39cdbae2423dfbf9166a1160d3e94cba80d0c1bd4dbeec1f498b4856519"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4bf47a3b4c034360cff36b71a8c6258b3439ea2a198dac7e3857f271927ef670"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67a4a7e7ba808968faf678997de5f95aba88092435100327aff655d2e3f344e6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9a2ae48df602b6e0d405c54b2a5baaa38a056600ce38caeb238a133734c395b"
+    sha256 cellar: :any,                 arm64_linux:       "a1c76a0bfd4bd86d55b994272a421662b6d77004853ed0feac4c56e507a3822a"
+    sha256 cellar: :any,                 x86_64_linux:      "8d75d8e8ec9003428cc90ae4a818ce2ba2ded7a8c4c29989ae0b20a374adc2eb"
   end
 
   depends_on "pcre"
