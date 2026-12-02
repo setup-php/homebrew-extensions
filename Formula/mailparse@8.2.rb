@@ -8,8 +8,8 @@ class MailparseAT82 < AbstractPhpExtension
   init
   desc "Mailparse PHP extension"
   homepage "https://github.com/php/pecl-mail-mailparse"
-  url "https://pecl.php.net/get/mailparse-3.2.0.tgz"
-  sha256 "cc5111ae17bfa36efcc5ef23dcf75b6501593ac264c196aad3e39cd4ad765332"
+  url "https://pecl.php.net/get/mailparse-3.2.1.tgz"
+  sha256 "a9f092ae84f32f15149a09a9a278bb20d3794cbfb57893eab4933814d7ab2fd5"
   head "https://github.com/php/pecl-mail-mailparse.git", branch: "master"
   license "PHP-3.01"
 
@@ -20,13 +20,12 @@ class MailparseAT82 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "03a871b3af63f328ef6efb971904b392a4b482f58ff6553ddc6f642c8915d24b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7d3efb77de27e87409ab4de64274c54c7cc912a0e324bb590086a14d909b56b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4adb37e601bc6a8d136170f3b85d7a594f653b5b36f2cb2403c9096c92af0e16"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7c90b6292b7be3ccb3b35feefa09a53b78f645e042a52611f11f39aadc9aad0a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "93780b19c3b923515fd34beb8c5a53f80ecdd24fa93b3aa0872a44c8c82f77a6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "29ca0384f5c1b7c931c4fb8feea39663bb7f13df9e5eee270f4d2ec65b0cc17a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1319427830a3ea9abde0b0b02141e7117e3c18785d2fd447318a2daa576e940e"
+    manifest_sha256 "c832ae6587f885a57c3c61cd33ad26b72081647347b4db2719fc9420da7de5d4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d1a7671a34a32528603aff5d01f6b5478663bd7d8843cce25faf33532d4fda1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fde42d2c6433032a86e396793036a6b66358f4a31fd96040d0a505ec9ed621df"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "447cd958d5aa70b72092a180fbff9e1a009b5e800495c98436b9ee99aba26b7e"
+    sha256 cellar: :any,                 arm64_linux:       "9d84311bb36e0b5e90e09b74f993916e98a2392b1a89233b76d7535b7f0c375f"
+    sha256 cellar: :any,                 x86_64_linux:      "de5829fd648ea23c043a2880c8ce40e47d7be5110a7d5f4c6b29a1206b853e62"
   end
 
   def install

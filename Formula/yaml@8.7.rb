@@ -10,7 +10,7 @@ class YamlAT87 < AbstractPhpExtension
   homepage "https://github.com/php/pecl-file_formats-yaml"
   url "https://pecl.php.net/get/yaml-2.3.0.tgz"
   sha256 "bc8404807a3a4dc896b310af21a7f8063aa238424ff77f27eb6ffa88b5874b8a"
-  revision 2
+  revision 3
   head "https://github.com/php/pecl-file_formats-yaml.git", branch: "php7"
   license "PHP-3.01"
 
@@ -21,11 +21,12 @@ class YamlAT87 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "3bf682cfcda1dd8442af7bb8b7f9e20fb0ae5d14d040c72701c4a2ed3fa1b520"
-    sha256 cellar: :any, arm64_tahoe:       "835ce9e4ca5059d91fef312bfca9a2b0a976d355718f5b1766ff4694658b5c10"
-    sha256 cellar: :any, arm64_sequoia:     "83c02ddd848042449c25c824f311f36323eabb942464ef711c3ed7f3c9cb0e03"
-    sha256 cellar: :any, arm64_linux:       "2ee8deee27e66f788ec9e1df711a77c77b9c40a19806e220c6f910659fb6bb96"
-    sha256 cellar: :any, x86_64_linux:      "a850241901678504a126ee6af5753e7f5e73b0b69ebfc5dff6d135528a6a3ac6"
+    manifest_sha256 "e42a64a5dd99455829a778e07f29339f13176ee1e0fbdf7535ea9fbef204ec2e"
+    sha256 cellar: :any, arm64_golden_gate: "c06ef5ea811bd68e1c6bd89e483109284169fe62aa8d98391ff6f8e02ffc7170"
+    sha256 cellar: :any, arm64_tahoe:       "ac36e61d0d4def8a8f2028efc8e34716e7af545447f3fbeed93d99004c5dbf01"
+    sha256 cellar: :any, arm64_sequoia:     "02582e127ebc3cbb6101f38c0b0f14532ed8d00657f0d352e6716bfbe1a49710"
+    sha256 cellar: :any, arm64_linux:       "fbffd2c565b7b1a1e1a2f4a9b58625d4fb372695f76f237a22fb862e5d27808e"
+    sha256 cellar: :any, x86_64_linux:      "6ab30d27ee11dbb9e4b20b37706465f90b60b5959277bc7b1ede6e74824a57cc"
   end
 
   depends_on "libyaml"
@@ -35,6 +36,8 @@ class YamlAT87 < AbstractPhpExtension
       --with-yaml=#{Utils::Path.formula_opt_prefix("libyaml")}
     ]
     Dir.chdir "yaml-#{version}"
+    # PHP 8.7 removed ZEND_RETURN_VALUE; arginfo uses 0 for return-by-value.
+    inreplace "yaml.c", "ZEND_RETURN_VALUE", "0"
     inreplace "detect.c", "ZEND_ATOL(*lval, buf)", "*lval = ZEND_ATOL(buf)"
     %w[
       yaml.c

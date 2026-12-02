@@ -8,8 +8,8 @@ class ZstdAT71 < AbstractPhpExtension
   init
   desc "Zstd Extension for PHP"
   homepage "https://github.com/kjdev/php-ext-zstd"
-  url "https://pecl.php.net/get/zstd-0.18.0.tgz"
-  sha256 "223d0f77eb5a5e73cf5e7a0652dd8fde7ffdcc843e7f30eeb3998283dec847b9"
+  url "https://pecl.php.net/get/zstd-0.19.1.tgz"
+  sha256 "b280d9e9c146586648b0d4c14720220b9e1aaa1a3083a31ab1665784c90601d0"
   head "https://github.com/kjdev/php-ext-zstd.git", branch: "master"
   license "MIT"
 
@@ -20,13 +20,12 @@ class ZstdAT71 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "56a9455cc92fa213ff06aaec099f8e731f371eaa4db7b7abfe3a9f815ae3884a"
-    sha256 cellar: :any, arm64_tahoe:       "3ddf475fb4ed4876ee10569d73e8ad8f814bccbcf3ba5bb9b628a57a9702c1db"
-    sha256 cellar: :any, arm64_sequoia:     "8f980f22a86f361d7d889143ab8e92d0661cbb27c7162fc795931a1880fdbaf4"
-    sha256 cellar: :any, arm64_sonoma:      "33afab6f9be05e7f5ed6364c83abf2de901984b409f6c8a40b8599d1d5822910"
-    sha256 cellar: :any, sonoma:            "89dd6233f6cfa63d0ebda0b0d16f59422ca74370c897865142ede4fb663e6cc9"
-    sha256 cellar: :any, arm64_linux:       "e7f52b180a9dfc1770e8153d50ed8216504aaf6bdc165ddfca8a46ba84115d8c"
-    sha256 cellar: :any, x86_64_linux:      "5a57c4aa5e1de7c84da05e55db81995d531a7595df60e5cec746e630fa80f38b"
+    manifest_sha256 "840adaf5929c9dbb8d6520f28df46b1198612d126e54c456bd3ad019f4727d37"
+    sha256 cellar: :any, arm64_golden_gate: "591c28fdfd873a35a0587d12a1f67b55ffd4cef704725b4ca0bcc23c619e2187"
+    sha256 cellar: :any, arm64_tahoe:       "243cb20f444ffec5a0d4103b95511caea378c9a0c2437608ef37dad65bdb8f44"
+    sha256 cellar: :any, arm64_sequoia:     "a0ae02103521f82752b4d5015600f3f3cbb0ff8b211813689f9bcd3016dfea1a"
+    sha256 cellar: :any, arm64_linux:       "a5c01d9d3b0c929b910589e07abfd71dd119e6589e11e92b2ebe60d19eaa5bab"
+    sha256 cellar: :any, x86_64_linux:      "ee17d2dd12efc224874d89fe196f659f422e1fd9a81f99b9ef782f479e1e8077"
   end
 
   depends_on "zstd"

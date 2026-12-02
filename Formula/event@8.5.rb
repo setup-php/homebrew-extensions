@@ -8,8 +8,8 @@ class EventAT85 < AbstractPhpExtension
   init
   desc "Event PHP extension"
   homepage "https://bitbucket.org/osmanov/pecl-event"
-  url "https://pecl.php.net/get/event-3.2.0.tgz"
-  sha256 "fb3d4e3c9fdc79125274f2b46461492923edec6b489ed7077973f7e65f41dc1c"
+  url "https://pecl.php.net/get/event-4.0.2.tgz"
+  sha256 "7677258f5dc324752b310cd7c3c5f64baf36b49a89708247bfe0a3d3218b0069"
   head "https://bitbucket.org/osmanov/pecl-event.git", branch: "master"
   license "PHP-3.01"
 
@@ -20,11 +20,12 @@ class EventAT85 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "ad5bb8c374b862b0b889e6894cdbe497f8a1a264165d51938347298bc501114f"
-    sha256 cellar: :any, arm64_tahoe:       "121e4fc818958cfea7a00cf8b1b2439ec840c2a12c0c83533a4b7d30b0eeb3f5"
-    sha256 cellar: :any, arm64_sequoia:     "d30617594e9f233acc013f4b379cca3b233ab6369b9a02c7d22e9269f578da1d"
-    sha256 cellar: :any, arm64_linux:       "e5c22887135ef49ee1423ee207214af90b9ef15919dd7a66a4994916ec0fc1a3"
-    sha256 cellar: :any, x86_64_linux:      "faf860154e9ce1c4e78450e450733ce30338593af9737de5e3658f63d56738d8"
+    manifest_sha256 "e773b8f37765f45bdb7ab58de4fd189d6aca0c6fc123685077ed46b4fe94a10a"
+    sha256 cellar: :any, arm64_golden_gate: "c16c5c68dd96fe168b3229a5e278aef04a8efbffa0a39a7154bbefb81260a713"
+    sha256 cellar: :any, arm64_tahoe:       "da9d6b08802d60a0d356caf0aae172bd5294e5fc231832d28cbb375ace4b6f38"
+    sha256 cellar: :any, arm64_sequoia:     "2583dc285f7d05fa22526f3599f299ee35975c0f33ece43d9ad6369a440a4d7a"
+    sha256 cellar: :any, arm64_linux:       "b7fd1585fee48a399129583104927001c5a242adeb6e1d14b55e51ad98d500ac"
+    sha256 cellar: :any, x86_64_linux:      "54f123158d4aab91f754953a1b688c404609d769660567d165d0ae0ce979c17a"
   end
 
   depends_on "libevent"

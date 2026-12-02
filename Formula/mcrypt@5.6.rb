@@ -8,20 +8,21 @@ class McryptAT56 < AbstractPhpExtension
   init
   desc "Mcrypt PHP extension"
   homepage "https://github.com/php/php-src"
-  url "https://github.com/shivammathur/php-src-backports/archive/31b896540a30a5d170797a1171b04dd872b88c5b.tar.gz"
+  url "https://github.com/shivammathur/php-src-backports/archive/25fce28ca29c7bea677695e50c5ed52139122d20.tar.gz"
   version "5.6.40"
-  sha256 "8fabdeb0a133ab8ea9cb5e590030d824e7ae9ca7703c19a958c9628938d185d6"
+  sha256 "779061ac26e633a1fd52317531a8473bf89872408540ee708d8e3fa285a89538"
   head "https://github.com/shivammathur/php-src-backports.git", branch: "PHP-5.6-security-backports-openssl11"
   license "PHP-3.01"
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    rebuild 24
-    sha256 cellar: :any, arm64_golden_gate: "23d6b1657ab488969f19bf6eebf6da30f13743d6c2b6edd4d7ae25be7be524c4"
-    sha256 cellar: :any, arm64_tahoe:       "535755f7cc8bcda6084f445421ae433ad824b27f0fb54fc2d160ada18156504c"
-    sha256 cellar: :any, arm64_sequoia:     "f250cc70b060893ca9bf12efec2205476f9ef4c96f1207271eddf2caca80bd0c"
-    sha256 cellar: :any, arm64_linux:       "a7b5680cf009ee174e9e0731d48c626a9b5f55da43c174a65294f3526697de4e"
-    sha256 cellar: :any, x86_64_linux:      "001bfb0197aa6c60aa34c5e98dd17518332e0dadb159747535583d9c78283ae1"
+    rebuild 25
+    manifest_sha256 "4b7d68bdaf1c367539c5a8e5fc987ad14813aec2359d1e43e6d67ec469593b63"
+    sha256 cellar: :any, arm64_golden_gate: "beaaa4ed6756855922e342cc7e8f03c673d6577ea0153335a6e647423da459c5"
+    sha256 cellar: :any, arm64_tahoe:       "495353695ec54b5cf32cd7263ba2e0a7891a4d1962d47226b90b389f301f56e5"
+    sha256 cellar: :any, arm64_sequoia:     "82389c0e169ca5f7f26b94d018e27fad155508e016438431378701620f37b436"
+    sha256 cellar: :any, arm64_linux:       "69e718aabe364951104dc12b0e89220d7942841497eb501ef220b2b0b490871f"
+    sha256 cellar: :any, x86_64_linux:      "20963197573e91f5e1cf5f710a6a0146dbcb316c13943146803f9482bdc17ce3"
   end
 
   depends_on "automake" => :build
