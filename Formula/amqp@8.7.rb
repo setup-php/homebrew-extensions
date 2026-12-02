@@ -10,7 +10,7 @@ class AmqpAT87 < AbstractPhpExtension
   homepage "https://github.com/php-amqp/php-amqp"
   url "https://github.com/php-amqp/php-amqp/archive/refs/tags/v2.2.0.tar.gz"
   sha256 "0fc9a23b54010a9ba475a1988d590b578942dbdf14c19508fd47dd09e852ab0f"
-  revision 2
+  revision 3
   head "https://github.com/php-amqp/php-amqp.git", branch: "latest"
   license "PHP-3.01"
 
@@ -21,11 +21,12 @@ class AmqpAT87 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "c9e1ca5e545256e55552e3aa12f486e15e20d1e058588d699000ad8e0539d61b"
-    sha256 cellar: :any, arm64_tahoe:       "f3eb49a45edb950d73190cdd0abd581188001fd8d009bb3416a2b10cb261199f"
-    sha256 cellar: :any, arm64_sequoia:     "967323cadeba25df5ee3edb7b718a719a191b61ca4f57811242548920e23855b"
-    sha256 cellar: :any, arm64_linux:       "b138359793ffd95e59ebb305f8a6a11b641ebb96f6bbd552274721e26dc5553b"
-    sha256 cellar: :any, x86_64_linux:      "fc20905f21f7ef7bbb701a504e9b067d87379e21643e7b5e4c6782b33066d678"
+    manifest_sha256 "6c913e659d3158a2bc0a0446f39e173060e45eb0b2a03b71f75ac001212a73e8"
+    sha256 cellar: :any, arm64_golden_gate: "d330c44019edf94eea2fd9f9224aa7772f49d9bc0e8de00b7753ec0eebee42ae"
+    sha256 cellar: :any, arm64_tahoe:       "7c3493e7bb75ac2c6406f754965b9af98bd35ed8ecd685faeb29be62eabc2b3e"
+    sha256 cellar: :any, arm64_sequoia:     "bdba83922fcc32ad815fce7784f0c5aa9c21929510d28428583b95840734e8fd"
+    sha256 cellar: :any, arm64_linux:       "66a28f62c0ce69936ba135426797e02aadb00739b6f89849a633412ea49fde0a"
+    sha256 cellar: :any, x86_64_linux:      "2536f8ab8c120b60a3da47d8251f4802de88c2285b40487df9b2fac789fa8fc0"
   end
 
   depends_on "rabbitmq-c"
@@ -40,6 +41,18 @@ class AmqpAT87 < AbstractPhpExtension
       amqp_connection.c
       php_amqp.h
     ], "XtOffsetOf", "offsetof"
+    # PHP 8.7 removed ZEND_RETURN_VALUE; arginfo uses 0 for return-by-value.
+    inreplace %w[
+      amqp_basic_properties.c
+      amqp_channel.c
+      amqp_connection.c
+      amqp_decimal.c
+      amqp_envelope.c
+      amqp_exchange.c
+      amqp_queue.c
+      amqp_timestamp.c
+      amqp_value.c
+    ], "ZEND_RETURN_VALUE", "0"
     %w[amqp_channel.c amqp_connection.c amqp_queue.c].each do |f|
       contents = File.read(f)
       inreplace f do |s|

@@ -8,8 +8,8 @@ class ZstdAT70 < AbstractPhpExtension
   init
   desc "Zstd Extension for PHP"
   homepage "https://github.com/kjdev/php-ext-zstd"
-  url "https://pecl.php.net/get/zstd-0.18.0.tgz"
-  sha256 "223d0f77eb5a5e73cf5e7a0652dd8fde7ffdcc843e7f30eeb3998283dec847b9"
+  url "https://pecl.php.net/get/zstd-0.19.1.tgz"
+  sha256 "b280d9e9c146586648b0d4c14720220b9e1aaa1a3083a31ab1665784c90601d0"
   head "https://github.com/kjdev/php-ext-zstd.git", branch: "master"
   license "MIT"
 
@@ -20,13 +20,12 @@ class ZstdAT70 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "f9c6febe1504ca37f8146931233cc47dec94244b625a40b10c2e82d2a9169b19"
-    sha256 cellar: :any, arm64_tahoe:       "9fb9d6c581768ad73d84df73c4dff7723f58a00b7dbaa6e6a4f14d5d9068dddb"
-    sha256 cellar: :any, arm64_sequoia:     "767e357c9ec349aaee5315863e8d11ff9067f0d2a6eab50ed2d1967606d3e0e3"
-    sha256 cellar: :any, arm64_sonoma:      "7b23fa18d8f7ebf65993434ecec59e316d55c759cf46b6e08f83d440ce11b409"
-    sha256 cellar: :any, sonoma:            "39041d8b72582d4dee1546e3b670b0370a6ca76892d8ef292678b85514ebc9dc"
-    sha256 cellar: :any, arm64_linux:       "6f8daff192dc3ccb3abb892f7f2235cc2c049bd60d78b99cb8abee3a961cee80"
-    sha256 cellar: :any, x86_64_linux:      "a6ffb3df96be8160bf1d2891d7aff6c1da2db8f61f34a17d96a9c754c4606bb4"
+    manifest_sha256 "f9ef0b07c06302e3d0cfd4153c9d84b556e3d18c34be098efee8bb57f21f05d7"
+    sha256 cellar: :any, arm64_golden_gate: "7aa123e6c9cc4fdeaf7ac1b587af439e536e9dc36c6924680d760bdde195d6e5"
+    sha256 cellar: :any, arm64_tahoe:       "542dde67ac8365bdfb1db337d891c43b8055d6a82c18b86e14d97be6a17c9eca"
+    sha256 cellar: :any, arm64_sequoia:     "e2b8fdb7161f4e090808012fd83a540efcb070ba1c4635ff43b4c73d249035ab"
+    sha256 cellar: :any, arm64_linux:       "6b0b68088e81c09e65d95d4d435c01cd371cbd69b059a44139b3b2efa48b76ad"
+    sha256 cellar: :any, x86_64_linux:      "02aea6185dbac56dd0c2bcd68c074b7f85b00a267f6a25ff3d441c5f4e730fcd"
   end
 
   depends_on "zstd"

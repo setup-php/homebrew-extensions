@@ -8,8 +8,8 @@ class ZstdAT72 < AbstractPhpExtension
   init
   desc "Zstd Extension for PHP"
   homepage "https://github.com/kjdev/php-ext-zstd"
-  url "https://pecl.php.net/get/zstd-0.18.0.tgz"
-  sha256 "223d0f77eb5a5e73cf5e7a0652dd8fde7ffdcc843e7f30eeb3998283dec847b9"
+  url "https://pecl.php.net/get/zstd-0.19.1.tgz"
+  sha256 "b280d9e9c146586648b0d4c14720220b9e1aaa1a3083a31ab1665784c90601d0"
   head "https://github.com/kjdev/php-ext-zstd.git", branch: "master"
   license "MIT"
 
@@ -20,13 +20,12 @@ class ZstdAT72 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "8b909d02855798ab0a7c4e55684207c76a22d1ae4b9a6c72e0c819c427f7eae0"
-    sha256 cellar: :any, arm64_tahoe:       "e2373130ebe4b73f21fc6ec4b05f66e3585ae0638cdc918e2d37075ffc234370"
-    sha256 cellar: :any, arm64_sequoia:     "7149f50953bd3c6ddabb5d4d3d39392b398cdfc9d9efbf57e08726ca6d4e543f"
-    sha256 cellar: :any, arm64_sonoma:      "c14907b3ffeecb8072c1b89f20236241da1adb612ae79c4725d3f01a9dda905c"
-    sha256 cellar: :any, sonoma:            "8228e74faca5b645ef95d1e093a229ec69e39e61817608e6bf92c582f700ffe6"
-    sha256 cellar: :any, arm64_linux:       "67f3b053668d18bd53fbb550d4a74f3c5ee45b1ec8b2f2c50d671ab99fdc224e"
-    sha256 cellar: :any, x86_64_linux:      "393f5c149564bdb8d10a0a3f3624b1d9bce479ca4c9b7c0c64938eabb4c8658d"
+    manifest_sha256 "0969dc1e3154f339c7ae76dfbd039efcfd2d79631b7508c91f5fca328d63d8bf"
+    sha256 cellar: :any, arm64_golden_gate: "1b5a5ba7793855d5d60e8a663ade5c46ff6fc0fb0f95cf3924da1779b5c1e3c9"
+    sha256 cellar: :any, arm64_tahoe:       "44fe225f085beac8b50c53cd64a5339bf92e93d5fbca26c46a1bffbc53a948e7"
+    sha256 cellar: :any, arm64_sequoia:     "16cccaf7cea64ac6df6a463baab203682011a2c6acc12cd96cc8f1c358358da9"
+    sha256 cellar: :any, arm64_linux:       "c948ed67ded55b7d5c78553660427fb14db1653ed4bccd45eeaccc830ccdfc0d"
+    sha256 cellar: :any, x86_64_linux:      "606887e9e5a75bd8399793cf4988c1effd7afc5be03c47584b86ce041caabbe3"
   end
 
   depends_on "zstd"

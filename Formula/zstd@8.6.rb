@@ -8,9 +8,8 @@ class ZstdAT86 < AbstractPhpExtension
   init
   desc "Zstd Extension for PHP"
   homepage "https://github.com/kjdev/php-ext-zstd"
-  url "https://pecl.php.net/get/zstd-0.18.0.tgz"
-  sha256 "223d0f77eb5a5e73cf5e7a0652dd8fde7ffdcc843e7f30eeb3998283dec847b9"
-  revision 2
+  url "https://pecl.php.net/get/zstd-0.19.1.tgz"
+  sha256 "b280d9e9c146586648b0d4c14720220b9e1aaa1a3083a31ab1665784c90601d0"
   head "https://github.com/kjdev/php-ext-zstd.git", branch: "master"
   license "MIT"
 
@@ -21,11 +20,12 @@ class ZstdAT86 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "b9fdcefa3d9ab55ce77593a0bc6e943d016445520cd73eb32fab9d75e09815a0"
-    sha256 cellar: :any, arm64_tahoe:       "5ee6f5c437d5944d3c5ec66b239ff264f8b3a5076d7af703923c2ad61416d8e4"
-    sha256 cellar: :any, arm64_sequoia:     "8b953beba9b735d0b32626c14a28a2bf3cdb6fc67130305f7f76f5fd032494ed"
-    sha256 cellar: :any, arm64_linux:       "7ba8c7f836fc8374f1f1ee1a48be3a83da35207f274f4c9ca3d57b1fc8871a7b"
-    sha256 cellar: :any, x86_64_linux:      "fdc6ca71bb15e3faf665ee7e6fcf91939ebbe042079102f0b6efd1ed28353948"
+    manifest_sha256 "f37b961eeb01f8795d5e4eb2545b6ed33ea57a0cd2291ee6de9de6270e9f1242"
+    sha256 cellar: :any, arm64_golden_gate: "c7a49d63d0f2c49966660534f95ecf6df241e1e203303dfae8c47a961270de64"
+    sha256 cellar: :any, arm64_tahoe:       "34eee1278012ff62396015fd2af4220d9576a881311372f5d56fa56cad07395b"
+    sha256 cellar: :any, arm64_sequoia:     "0a03587aed5aa1ee57cb1edcb21623398a13cde0e10f1c850a77628f497c0ad1"
+    sha256 cellar: :any, arm64_linux:       "bf5a84ee549b35930adf97fd24ef8a98bff09191e414ffd172c9c03c4c77371e"
+    sha256 cellar: :any, x86_64_linux:      "986ff4f3eef3ff687fede474fde7aeef55c4309f017c355ce2bf7ceddd28fbec"
   end
 
   depends_on "zstd"
