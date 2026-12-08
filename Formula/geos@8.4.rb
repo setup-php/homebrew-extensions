@@ -8,20 +8,21 @@ class GeosAT84 < AbstractPhpExtension
   init
   desc "GEOS PHP extension"
   homepage "https://gitea.osgeo.org/geos/php-geos"
-  url "https://gitea.osgeo.org/geos/php-geos/archive/1a1c6a95697359892886a2050570007754ce575e.tar.gz"
-  sha256 "750a321384960694a4e9ecb58cf7e216cde40b361dcfe055ed9f09a9b885052e"
+  url "https://gitea.osgeo.org/geos/php-geos/archive/e2acd11f404e8b2e589857d1e45dd0637383759f.tar.gz"
+  sha256 "e1cf1a907f926c6caeea3b0ae8753d079cb17bff7b5d0b9e913b697234a8a661"
   version "1.0.0"
-  revision 1
+  revision 2
   head "https://gitea.osgeo.org/geos/php-geos.git", branch: "master"
   license all_of: ["LGPL-2.1-or-later", "MIT"]
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "790be5f28056948ad07aaaa646a428bc12f58a4fcdd3a79bb8d2218c4c42a402"
-    sha256 cellar: :any, arm64_tahoe:       "d3fce4740c49530db600943e413fd1d53757296d3d21a82bf2a2ed92455ace18"
-    sha256 cellar: :any, arm64_sequoia:     "3caa6f0b6db9b0fc092106f2790fd3ef0dd63c8466b2120dee743916f26ffe67"
-    sha256 cellar: :any, arm64_linux:       "aa4d66819978ef63b8e5dcba0eb5379e68558aee747f9745c91fa3c4c03ad45e"
-    sha256 cellar: :any, x86_64_linux:      "dcfca88eef2245592430d42d0a9d0be9c77b63f439b8498b48b912d069de6f5f"
+    manifest_sha256 "bac49f6a39b0bef68ea5c8d60f0dcb98631cfba7fe9fb91384a1a37c089eac45"
+    sha256 cellar: :any, arm64_golden_gate: "77c6d44b7eaefd5762e0a90de16c30ba83c2d1ee8ba41661367927fd140a0ec0"
+    sha256 cellar: :any, arm64_tahoe:       "bed0c35f55b8a70247c0eb1de37f43cec84a01931b82c78afc6525e9a8f208cb"
+    sha256 cellar: :any, arm64_sequoia:     "fd2f765d5cf67ff5d03785162d7f661137a2210582ab1ceb2f012a33733bf0ef"
+    sha256 cellar: :any, arm64_linux:       "c6b21c927ef560bbe84101e533bd291b99ded16553f10dd2aee10983dd0229e0"
+    sha256 cellar: :any, x86_64_linux:      "aee36958a5ea96f225403578f140b5284156b205c7aa3d472418498884761646"
   end
 
   depends_on "geos"

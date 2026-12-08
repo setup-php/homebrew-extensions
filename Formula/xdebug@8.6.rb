@@ -10,19 +10,18 @@ class XdebugAT86 < AbstractPhpExtension
   homepage "https://github.com/xdebug/xdebug"
   url "https://github.com/xdebug/xdebug/archive/5e19866c1766e38c527f9f94faa170370dc4209f.tar.gz"
   sha256 "a11d140cb67da8920df0a063c4d77b893b71b0195bb96f871c5f5915e0544ec8"
-  version "3.5.0"
-  revision 3
+  version "3.6.0alpha1"
   head "https://github.com/xdebug/xdebug.git", branch: "master"
   license "PHP-3.0"
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    rebuild 1
-    sha256 arm64_golden_gate: "ef2cdc1b71c4dc178fbec115bad1c6c704b7b80d3ec13a45aefb0dba0a408a9c"
-    sha256 arm64_tahoe:       "6341a2b38b0d1df8a8017317f43f12e4820a118318684995ea98154c5d822441"
-    sha256 arm64_sequoia:     "c7f9826937ec58fc58ada9f1b6a52f417f9c3576389f1c059d91f86438647ac6"
-    sha256 arm64_linux:       "77f8e5e48adbe21c284b5e800046d818e4b75d5d7ea6fa0c94f04d8c88f15168"
-    sha256 x86_64_linux:      "4230a5c3d750d4cbf8e178ce413d6420346eb4622ce558d0a28040e70945150b"
+    manifest_sha256 "32dc472f84f4808b0b2ca4a5982f5f1a858630ddd631bd857b533da34ee01349"
+    sha256 arm64_golden_gate: "53f89ed660c038edbdc020c19e51652322f5c2962fbaf49493184e67f51e3584"
+    sha256 arm64_tahoe:       "90eefbdd7267cc626cf30e7aba550733019e09691dc1fbd66024dd4251daf46e"
+    sha256 arm64_sequoia:     "e65918e5a4dad7c909a1484ba89cde40ec8ce3aff3ad3778125c324972879fca"
+    sha256 arm64_linux:       "adedd302982673e19de48f25ead0a795b71dfb6fbbd6d50f71467219092d1446"
+    sha256 x86_64_linux:      "920f6fb9cded2d184a3458492f1662b45a79ce199bab6fcd1885eab5f28094fc"
   end
 
   on_linux do
