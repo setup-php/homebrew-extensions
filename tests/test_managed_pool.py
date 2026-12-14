@@ -216,6 +216,16 @@ class DemandPoolTests(unittest.TestCase):
             with patch.dict(controller.os.environ, {var: '61'}), self.assertRaises(ValueError):
                 controller.maintain()
 
+    def test_namespace_linux_size_for_hosts_and_validation(self):
+        for profile in PROFILES.values():
+            if profile['system'] == 'Linux':
+                self.assertTrue(profile['images']['namespace'].endswith('-16x32'))
+        workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
+        for path in workflows.glob('*-runner.yml'):
+            for line in path.read_text().splitlines():
+                if line.strip().startswith('runs-on: nscloud-ubuntu-'):
+                    self.assertTrue(line.endswith('-16x32'), f'{path.name}: {line}')
+
     def test_native_linux_profiles_and_workflow_choices(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/managed-runner.yml').read_text()
         for profile in PROFILES.values():

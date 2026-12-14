@@ -40,11 +40,11 @@ PROFILES = {
 LINUX_LIMIT = 60
 for key, label, platform, arch, namespace, blacksmith in (
     ('linux-x64', 'ubuntu-latest', 'ubuntu-latest', 'x64',
-     'nscloud-ubuntu-24.04-amd64-4x8', 'blacksmith-4vcpu-ubuntu-2404'),
+     'nscloud-ubuntu-24.04-amd64-16x32', 'blacksmith-4vcpu-ubuntu-2404'),
     ('linux22-x64', 'ubuntu-22.04', 'ubuntu-22.04', 'x64',
-     'nscloud-ubuntu-22.04-amd64-4x8', 'blacksmith-4vcpu-ubuntu-2204'),
+     'nscloud-ubuntu-22.04-amd64-16x32', 'blacksmith-4vcpu-ubuntu-2204'),
     ('linux-arm64', 'ubuntu-22.04-arm', 'ubuntu-22.04', 'arm64',
-     'nscloud-ubuntu-22.04-arm64-4x8', 'blacksmith-4vcpu-ubuntu-2204-arm'),
+     'nscloud-ubuntu-22.04-arm64-16x32', 'blacksmith-4vcpu-ubuntu-2204-arm'),
 ):
     PROFILES[key] = {
         'prefix': f'runner-pool-hb-{key}-', 'arch': arch, 'platform': platform,

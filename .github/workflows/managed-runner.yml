@@ -28,9 +28,9 @@ on:
           - nscloud-macos-sequoia-stable-arm64-4x7
           - nscloud-macos-tahoe-arm64-4x7
           - nscloud-macos-goldengate-arm64-4x7
-          - nscloud-ubuntu-24.04-amd64-4x8
-          - nscloud-ubuntu-22.04-amd64-4x8
-          - nscloud-ubuntu-22.04-arm64-4x8
+          - nscloud-ubuntu-24.04-amd64-16x32
+          - nscloud-ubuntu-22.04-amd64-16x32
+          - nscloud-ubuntu-22.04-arm64-16x32
 
 permissions:
   contents: read
