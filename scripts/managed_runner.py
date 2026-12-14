@@ -1,4 +1,5 @@
 """Serve exactly one Homebrew job, then destroy the disposable native host."""
+import ctypes
 import os
 from pathlib import Path
 import platform
@@ -33,6 +34,18 @@ def validate_shape(key, image, cpu_count, memory_bytes):
         raise ValueError('Host image does not match the requested macOS profile')
     elif cpu_count < 6 or memory_bytes < 24_000_000_000:
         raise ValueError('Expected at least 6 vCPUs and 24 GB on the Blacksmith macOS host')
+
+
+def check_bottle_sandbox():
+    # On x86_64 and aarch64, query the Landlock ABI exactly as Homebrew does.
+    # This does not create a ruleset or change the process's access rights.
+    landlock_create_ruleset = 444
+    version_flag = 1
+    abi = ctypes.CDLL(None, use_errno=True).syscall(landlock_create_ruleset, None, 0, version_flag)
+    if abi < 2:
+        print(f'::error::Homebrew bottle jobs require Landlock ABI 2 or newer (returned {abi}).', flush=True)
+        raise RuntimeError('Incompatible Homebrew Linux host')
+    print(f'Homebrew Linux sandbox verified: Landlock ABI {abi}.', flush=True)
 
 
 def serve_job(directory, env, log, accept_seconds=ACCEPT_SECONDS, max_seconds=MAX_SECONDS):
@@ -85,6 +98,11 @@ def serve():
     system = platform.system()
     version = platform.freedesktop_os_release()['VERSION_ID'] if system == 'Linux' else platform.mac_ver()[0]
     validate(key, system, platform.machine(), version)
+    image = os.environ.pop('POOL_IMAGE')
+    if image != profile['images'][provider or 'namespace']:
+        raise ValueError('Runner name does not match the selected provider and image')
+    if key in ('linux-x64', 'linux-arm64'):
+        check_bottle_sandbox()
     if system == 'Darwin':
         cpus = int(subprocess.check_output(['sysctl', '-n', 'hw.ncpu'], text=True))
         memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True))

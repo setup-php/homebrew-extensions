@@ -1,4 +1,4 @@
-"""Launch single-job macOS hosts only for uncovered queued jobs."""
+"""Launch single-job macOS and Ubuntu hosts only for uncovered queued jobs."""
 import collections
 import concurrent.futures
 import datetime
@@ -7,7 +7,7 @@ import os
 import secrets
 import subprocess
 
-from managed_profiles import HOST_LIMITS, PROFILES, TARGET, identify, labels
+from managed_profiles import HOST_LIMITS, LINUX_LIMIT, PROFILES, TARGET, capacity_group, identify, labels, slot_limit
 
 HOST = 'setup-php/homebrew-extensions'
 BRANCH = 'feature/ephemeral-runner-pool'
@@ -67,19 +67,19 @@ def matching_profile(job):
     return candidates[0] if len(candidates) == 1 else None
 
 
-def plan_launches(protected, runners, jobs, capacity, provider='blacksmith'):
+def plan_launches(protected, runners, jobs, capacity, provider='blacksmith', linux_x64=0, linux_arm64=0):
     protected = set(protected)
     registered = {runner['name']: runner for runner in runners}
     consumed = {job.get('runner_name') for job in jobs if job['status'] != 'queued'}
     waiting = []
     occupied = collections.defaultdict(set)
-    reserved = 0
+    budget = {'macos': capacity, 'x64': linux_x64, 'arm64': linux_arm64}
     for name in sorted(protected):
         key, owner, number = identify(name)
         # Legacy names do not record a provider. Reserve them in either budget.
         if owner in (None, provider):
             occupied[key].add(number)
-            reserved += 1
+            budget[capacity_group(key)] -= 1
         # Busy single-job hosts cannot take another job. Booting, reserved and
         # online-idle hosts can each cover one queued job without another VM.
         if name not in consumed and not registered.get(name, {}).get('busy', False):
@@ -93,7 +93,6 @@ def plan_launches(protected, runners, jobs, capacity, provider='blacksmith'):
     covered = dict(queued)
     deferred = dict(queued)
     planned = []
-    budget = max(0, capacity - reserved)
     unique = {job['id']: job for job in jobs}
     for job in sorted(unique.values(), key=lambda job: (job.get('created_at') or '', job['id'])):
         if job['status'] != 'queued' or job.get('runner_name'):
@@ -108,13 +107,14 @@ def plan_launches(protected, runners, jobs, capacity, provider='blacksmith'):
             waiting.pop(match)
             covered[key] += 1
             continue
-        if not budget:
+        group = capacity_group(key)
+        if budget[group] <= 0:
             deferred[key] += 1
             continue
-        number = next(slot for slot in range(1, HOST_LIMITS[provider] + 1) if slot not in occupied[key])
+        number = next(slot for slot in range(1, slot_limit(key, provider) + 1) if slot not in occupied[key])
         occupied[key].add(number)
         planned.append((key, number))
-        budget -= 1
+        budget[group] -= 1
     return planned, queued, covered, deferred
 
 
@@ -147,11 +147,15 @@ def launch(number, now, key, provider='blacksmith'):
 def maintain():
     provider = os.environ.get('HOST_PROVIDER', 'blacksmith')
     if provider not in HOST_LIMITS:
-        raise ValueError('Unknown macOS host provider')
+        raise ValueError('Unknown runner host provider')
     limit = HOST_LIMITS[provider]
     capacity = int(os.environ.get('HOST_CAPACITY', str(limit)))
     if not 0 <= capacity <= limit:
         raise ValueError(f'HOST_CAPACITY for {provider} must be between zero and {limit}')
+    linux_x64 = int(os.environ.get('LINUX_X64_CAPACITY', '0'))
+    linux_arm64 = int(os.environ.get('LINUX_ARM64_CAPACITY', '0'))
+    if not (0 <= linux_x64 <= LINUX_LIMIT and 0 <= linux_arm64 <= LINUX_LIMIT):
+        raise ValueError(f'Linux capacities must be between zero and {LINUX_LIMIT}')
     dry_run = os.environ.get('DRY_RUN', 'false').lower() == 'true'
     now = datetime.datetime.now(datetime.timezone.utc)
     since = (now - datetime.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -195,9 +199,11 @@ def maintain():
             if not dry_run:
                 gh(f"repos/{HOST}/actions/runs/{run['id']}/cancel", 'POST')
                 print(f'Cancelled stale queued host {name}', flush=True)
-    planned, queued, covered, deferred = plan_launches(protected, runners, jobs, capacity, provider)
+    planned, queued, covered, deferred = plan_launches(
+        protected, runners, jobs, capacity, provider=provider, linux_x64=linux_x64, linux_arm64=linux_arm64)
     print(json.dumps({'queued_jobs': queued, 'covered_by_existing_hosts': covered,
                       'active_hosts': len(active), 'reserved_hosts': len(protected),
+                      'linux_x64_capacity': linux_x64, 'linux_arm64_capacity': linux_arm64,
                       'host_provider': provider, 'host_capacity': capacity, 'launching_slots': planned,
                       'capacity_deferred': deferred, 'dry_run': dry_run}), flush=True)
     if dry_run or not planned:

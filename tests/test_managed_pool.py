@@ -41,8 +41,30 @@ class DemandPoolTests(unittest.TestCase):
         jobs = [job(3, 'xcode27'), job(1, 'macos15'), job(2, 'macos26')]
         self.assertEqual(controller.plan_launches(set(), [], jobs, 2)[0], [('macos15', 1), ('macos26', 1)])
         self.assertEqual(controller.matching_profile({'labels': ['SELF-HOSTED', 'macOS', 'arm64', 'MACOS-27']}), 'xcode27')
-        for unsupported in ([], ['macOS'], ['self-hosted'], ['ubuntu-latest'], ['macos-26', 'X64'], ['macos-15', 'custom']):
+        for unsupported in ([], ['macOS'], ['self-hosted'], ['ubuntu-20.04'], ['macos-26', 'X64'], ['macos-15', 'custom']):
             self.assertIsNone(controller.matching_profile({'labels': unsupported}))
+
+    def test_bottle_host_requires_homebrew_landlock_abi(self):
+        with patch.object(runner.ctypes, 'CDLL') as libc:
+            for result in (-1, 0, 1):
+                libc.return_value.syscall.return_value = result
+                with self.assertRaises(RuntimeError):
+                    runner.check_bottle_sandbox()
+            libc.return_value.syscall.return_value = 2
+            runner.check_bottle_sandbox()
+            libc.return_value.syscall.assert_called_with(444, None, 0, 1)
+
+    def test_native_linux_queues_use_separate_architecture_budgets(self):
+        jobs = [job(1, 'linux-x64'), job(2, 'linux22-x64'), job(3, 'linux-arm64'), job(4)]
+        busy = registration('linux22-x64', busy=True)
+        planned, _, _, deferred = controller.plan_launches(
+            {busy['name']}, [busy], jobs, capacity=1, linux_x64=2, linux_arm64=1)
+        self.assertEqual(planned, [('linux-x64', 1), ('linux-arm64', 1), ('macos15', 1)])
+        self.assertEqual(deferred['linux22-x64'], 1)
+        linux_jobs = [job(i, 'linux-x64') for i in range(20)]
+        slots, _, _, _ = controller.plan_launches(set(), [], linux_jobs, capacity=0, linux_x64=20)
+        self.assertEqual(slots[-1], ('linux-x64', 20))
+        self.assertIsNone(controller.matching_profile({'labels': ['ubuntu-22.04-arm', 'X64']}))
 
     def test_completed_running_or_already_assigned_jobs_do_not_create_hosts(self):
         jobs = [job(1, status='completed'), job(2, status='in_progress'), job(3, runner_name='assigned')]
@@ -163,13 +185,53 @@ class DemandPoolTests(unittest.TestCase):
             other = 'blacksmith' if provider == 'namespace' else 'namespace'
             busy = registration(busy=True)
             busy['name'] = name().replace('-s1-', f'-{other}-s1-')
-            planned, _, _, deferred = controller.plan_launches({busy['name']}, [busy], jobs, limit, provider)
+            planned, _, _, deferred = controller.plan_launches({busy['name']}, [busy], jobs, limit, provider=provider)
             self.assertEqual(planned, [('macos15', n) for n in range(1, limit + 1)])
             self.assertEqual(deferred['macos15'], 50 - limit)
             for slot in (limit, limit + 1):
                 pool = name(slot=slot).replace(f'-s{slot}-', f'-{provider}-s{slot}-')
                 self.assertEqual(identify(pool), ('macos15', provider, slot) if slot == limit else None)
         self.assertEqual(identify(name()), ('macos15', None, 1))
+
+    def test_linux_provider_limits_and_legacy_names(self):
+        legacy = name('linux-x64', slot=60)
+        self.assertEqual(identify(legacy), ('linux-x64', None, 60))
+        self.assertIsNone(identify(name('linux-arm64', slot=61)))
+        busy = registration('linux-x64', busy=True)
+        busy['name'] = busy['name'].replace('-s1-', '-namespace-s1-')
+        jobs = [job(1, 'linux-x64'), job(2, 'linux-arm64')]
+        for provider in HOST_LIMITS:
+            planned, _, _, _ = controller.plan_launches(
+                {busy['name']}, [busy], jobs, 0, linux_x64=1, linux_arm64=1, provider=provider)
+            expected = [('linux-arm64', 1)]
+            if provider == 'blacksmith':
+                expected.insert(0, ('linux-x64', 1))
+            self.assertEqual(planned, expected)
+            busy['busy'] = False
+            self.assertEqual(controller.plan_launches(
+                {busy['name']}, [busy], jobs, 0, linux_x64=1, linux_arm64=1,
+                provider=provider)[0], [('linux-arm64', 1)])
+            busy['busy'] = True
+        for var in ('LINUX_ARM64_CAPACITY', 'LINUX_X64_CAPACITY'):
+            with patch.dict(controller.os.environ, {var: '61'}), self.assertRaises(ValueError):
+                controller.maintain()
+
+    def test_native_linux_profiles_and_workflow_choices(self):
+        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/managed-runner.yml').read_text()
+        for profile in PROFILES.values():
+            for image in profile['images'].values():
+                self.assertIn(f'          - {image}\n', workflow)
+        for key, machine, version, label in (
+            ('linux-x64', 'x86_64', '24.04', 'ubuntu-latest'),
+            ('linux22-x64', 'x86_64', '22.04', 'ubuntu-22.04'),
+            ('linux-arm64', 'aarch64', '22.04', 'ubuntu-22.04-arm'),
+        ):
+            self.assertEqual(controller.matching_profile({'labels': [label]}), key)
+            runner.validate(key, 'Linux', machine, version)
+            with self.assertRaises(ValueError):
+                runner.validate(key, 'Linux', machine, '20.04')
+            with self.assertRaises(ValueError):
+                runner.validate(key, 'Linux', 'x86_64' if machine == 'aarch64' else 'aarch64', version)
 
     def test_registration_secret_never_appears_in_dispatch_payload(self):
         calls = []

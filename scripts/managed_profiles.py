@@ -35,14 +35,40 @@ PROFILES = {
     },
 }
 
+# Match the native OS even when the job runs in a container. Ubuntu 22.04 x64
+# and ubuntu-latest (24.04 x64) draw from the same x64 capacity budget.
+LINUX_LIMIT = 60
+for key, label, platform, arch, namespace, blacksmith in (
+    ('linux-x64', 'ubuntu-latest', 'ubuntu-latest', 'x64',
+     'nscloud-ubuntu-24.04-amd64-4x8', 'blacksmith-4vcpu-ubuntu-2404'),
+    ('linux22-x64', 'ubuntu-22.04', 'ubuntu-22.04', 'x64',
+     'nscloud-ubuntu-22.04-amd64-4x8', 'blacksmith-4vcpu-ubuntu-2204'),
+    ('linux-arm64', 'ubuntu-22.04-arm', 'ubuntu-22.04', 'arm64',
+     'nscloud-ubuntu-22.04-arm64-4x8', 'blacksmith-4vcpu-ubuntu-2204-arm'),
+):
+    PROFILES[key] = {
+        'prefix': f'runner-pool-hb-{key}-', 'arch': arch, 'platform': platform,
+        'images': {'namespace': namespace, 'blacksmith': blacksmith},
+        'labels': (label,), 'system': 'Linux', 'workflow': 'managed-runner.yml',
+    }
+
+
+def capacity_group(key):
+    profile = PROFILES[key]
+    return 'macos' if profile['system'] == 'macOS' else profile['arch']
+
+
+def slot_limit(key, provider):
+    return HOST_LIMITS[provider] if capacity_group(key) == 'macos' else LINUX_LIMIT
+
 
 def identify(name):
     for key, profile in PROFILES.items():
         match = re.fullmatch(profile['prefix'] + r'(?:(blacksmith|namespace)-)?s([1-9][0-9]?)-[0-9]{8}-[0-9]{6}-[a-f0-9]{6}', name)
         if match:
             provider, slot = match.groups()
-            # Unmarked hosts were launched under the original 12-slot limit.
-            if int(slot) <= HOST_LIMITS[provider or 'namespace']:
+            # Existing names without a provider were launched on Namespace.
+            if int(slot) <= slot_limit(key, provider or 'namespace'):
                 return key, provider, int(slot)
     return None
 

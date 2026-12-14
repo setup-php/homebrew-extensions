@@ -1,4 +1,4 @@
-name: Managed macOS runner
+name: Managed Homebrew runner
 run-name: Managed runner ${{ inputs.pool }}
 
 on:
@@ -15,16 +15,22 @@ on:
         required: true
         type: string
       image:
-        description: ARM64 macOS host matching the runner profile
+        description: Native host image matching the runner profile
         required: true
         type: choice
         options:
           - blacksmith-6vcpu-macos-15
           - blacksmith-6vcpu-macos-26
           - blacksmith-6vcpu-macos-27
+          - blacksmith-4vcpu-ubuntu-2404
+          - blacksmith-4vcpu-ubuntu-2204
+          - blacksmith-4vcpu-ubuntu-2204-arm
           - nscloud-macos-sequoia-stable-arm64-4x7
           - nscloud-macos-tahoe-arm64-4x7
           - nscloud-macos-goldengate-arm64-4x7
+          - nscloud-ubuntu-24.04-amd64-4x8
+          - nscloud-ubuntu-22.04-amd64-4x8
+          - nscloud-ubuntu-22.04-arm64-4x8
 
 permissions:
   contents: read
@@ -41,8 +47,11 @@ jobs:
   runner:
     if: github.event_name == 'workflow_dispatch'
     needs: validate
-    name: Single-job ${{ inputs.image }} ARM64 runner
-    runs-on: ${{ inputs.image }}
+    name: Single-job ${{ inputs.image }} runner
+    runs-on: >-
+      ${{ fromJSON(startsWith(inputs.image, 'nscloud-ubuntu-')
+          && format('["{0}-with-features","namespace-features:linux.landlock=enabled"]', inputs.image)
+          || format('["{0}"]', inputs.image)) }}
     timeout-minutes: 360
     environment: ${{ inputs.pool }}
     steps:
