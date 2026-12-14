@@ -82,6 +82,26 @@ def configure_runner(directory, key, name, token, env, log):
     ], cwd=directory, env=env, stdout=log, stderr=log, timeout=120, check=True)
 
 
+def verify_host(key, provider, image):
+    profile = PROFILES[key]
+    system = platform.system()
+    version = platform.freedesktop_os_release()['VERSION_ID'] if system == 'Linux' else platform.mac_ver()[0]
+    validate(key, system, platform.machine(), version)
+    if image != profile['images'][provider or 'namespace']:
+        raise ValueError('Runner name does not match the selected provider and image')
+    if key in ('linux-x64', 'linux-arm64'):
+        check_bottle_sandbox()
+    if system == 'Darwin':
+        cpus = int(subprocess.check_output(['sysctl', '-n', 'hw.ncpu'], text=True))
+        memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True))
+        validate_shape(key, image, cpus, memory)
+        xcode = subprocess.check_output(['xcodebuild', '-version'], text=True).strip()
+        if key == 'xcode27' and not re.match(r'Xcode 27(?:\.|\s)', xcode):
+            raise ValueError('Expected Xcode 27 on the macOS 27 host')
+        print(f'Host verified: macOS {version}, {platform.machine()}, '
+              f'{cpus} vCPUs, {memory} bytes RAM; {xcode}.', flush=True)
+
+
 def serve():
     os.umask(0o077)
     token = os.environ.pop('RUNNER_REGISTRATION_TOKEN')
@@ -95,26 +115,7 @@ def serve():
         raise ValueError('Runner name does not match the selected architecture')
     if not re.fullmatch(r'[A-Za-z0-9_]+', token):
         raise ValueError('Invalid registration token')
-    system = platform.system()
-    version = platform.freedesktop_os_release()['VERSION_ID'] if system == 'Linux' else platform.mac_ver()[0]
-    validate(key, system, platform.machine(), version)
-    image = os.environ.pop('POOL_IMAGE')
-    if image != profile['images'][provider or 'namespace']:
-        raise ValueError('Runner name does not match the selected provider and image')
-    if key in ('linux-x64', 'linux-arm64'):
-        check_bottle_sandbox()
-    if system == 'Darwin':
-        cpus = int(subprocess.check_output(['sysctl', '-n', 'hw.ncpu'], text=True))
-        memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True))
-        image = os.environ.pop('POOL_IMAGE')
-        if provider and image != profile['images'][provider]:
-            raise ValueError('Runner name does not match the selected provider')
-        validate_shape(key, image, cpus, memory)
-        xcode = subprocess.check_output(['xcodebuild', '-version'], text=True).strip()
-        if key == 'xcode27' and not re.match(r'Xcode 27(?:\.|\s)', xcode):
-            raise ValueError('Expected Xcode 27 on the macOS 27 host')
-        print(f'Host verified: macOS {version}, {platform.machine()}, '
-              f'{cpus} vCPUs, {memory} bytes RAM; {xcode}.', flush=True)
+    verify_host(key, provider, os.environ.pop('POOL_IMAGE'))
     env = child_environment(os.environ)
     directory = Path(tempfile.mkdtemp(prefix='managed-runner-', dir=os.environ['RUNNER_TEMP']))
 

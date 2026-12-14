@@ -246,6 +246,31 @@ class DemandPoolTests(unittest.TestCase):
 
 
 class SingleJobRunnerTests(unittest.TestCase):
+    def test_startup_for_every_provider_and_profile(self):
+        for key, profile in PROFILES.items():
+            mac = profile['system'] == 'macOS'
+            arch = 'arm64' if mac else 'aarch64' if profile['arch'] == 'arm64' else 'x86_64'
+            version = '24.04' if key == 'linux-x64' else '22.04'
+            for provider, image in profile['images'].items():
+                shape = ['4', '7000000000'] if provider == 'namespace' else ['6', '24000000000']
+                pool = name(key).replace('-s1-', f'-{provider}-s1-')
+                env = {'POOL_IMAGE': image, 'POOL': pool, 'RUNNER_REGISTRATION_TOKEN': 'test'}
+                with self.subTest(key=key, provider=provider), patch.dict(runner.os.environ, env), \
+                        patch.object(runner.os, 'umask'), patch.object(runner.platform, 'machine', return_value=arch), \
+                        patch.object(runner.platform, 'system', return_value='Darwin' if mac else 'Linux'), \
+                        patch.object(runner.platform, 'mac_ver', return_value=(key[-2:] + '.1',)), \
+                        patch.object(runner.platform, 'freedesktop_os_release', return_value={'VERSION_ID': version}), \
+                        patch.object(runner.subprocess, 'check_output', side_effect=shape + ['Xcode 27.0']), \
+                        patch.object(runner, 'check_bottle_sandbox') as sandbox, \
+                        patch.object(runner, 'child_environment', side_effect=StopIteration):
+                    # Stop after the real startup checks, before downloading or registering a runner.
+                    with self.assertRaises(StopIteration):
+                        runner.serve()
+                    self.assertEqual(sandbox.called, key in ('linux-x64', 'linux-arm64'))
+                    other = 'namespace' if provider == 'blacksmith' else 'blacksmith'
+                    with self.assertRaisesRegex(ValueError, 'provider and image'):
+                        runner.verify_host(key, other, image)
+
     def test_registration_is_ephemeral_with_native_labels(self):
         with patch.object(runner.subprocess, 'run') as command:
             runner.configure_runner(Path('/runner'), 'xcode27', name('xcode27'), 'token', {}, None)
