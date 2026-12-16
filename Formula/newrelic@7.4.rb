@@ -8,8 +8,8 @@ class NewrelicAT74 < AbstractPhpExtension
   init
   desc "Newrelic PHP extension"
   homepage "https://github.com/newrelic/newrelic-php-agent"
-  url "https://github.com/newrelic/newrelic-php-agent/archive/refs/tags/v12.13.0.43.tar.gz"
-  sha256 "d81b1fc4da458e18343df9f2a03f19d5725f60c0fb6dc37a8c1a9afab1233151"
+  url "https://github.com/newrelic/newrelic-php-agent/archive/refs/tags/v12.15.0.45.tar.gz"
+  sha256 "f1ff9273fc3fe128d0898cf5789f40abdb43e8faa5e657f88ee4e68e51069318"
   head "https://github.com/newrelic/newrelic-php-agent.git", branch: "main"
   license "Apache-2.0"
 
@@ -20,11 +20,12 @@ class NewrelicAT74 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "750ca3fd13f756fe3325c2032b2d25284e2fc53a798ef023cfc71376d0ad7a50"
-    sha256 cellar: :any, arm64_tahoe:       "a11bac3ea93ecab8f189c9b9b4b9412ee9a4115adf9940e5315712c980ac15e8"
-    sha256 cellar: :any, arm64_sequoia:     "9e6eb8a388f755d036655754d3aa668e55a6a45f3badad28af20990dbf81e8a7"
-    sha256 cellar: :any, arm64_linux:       "8c4bf22a2c4c7153a51f581da070f6de762ca8dd5129ae7718a95b8fb2834c66"
-    sha256 cellar: :any, x86_64_linux:      "6705c4b5caa45108b5e57b924289b0715d0464185d6865aa4f02219df01036eb"
+    manifest_sha256 "eb9f72a1e205489892f39278356a55f65f1774b09e25c21e1dd58780d916b101"
+    sha256 cellar: :any, arm64_golden_gate: "b42de6ac8f70cf05f3f83a88d64aea39c11cc41702b99ace77968050e45b82e6"
+    sha256 cellar: :any, arm64_tahoe:       "0e7c5d0421bd9ab2b86a8b0e2fbb7a48d7292edecf3e8a48b3f46ee55c8dcd5c"
+    sha256 cellar: :any, arm64_sequoia:     "90cf977f0534857cb47a410a45130e8a8eac54a53763c6c337d9f8bbeb55322c"
+    sha256 cellar: :any, arm64_linux:       "233dd294fccbf147fb7baac4fb0c11828448ba31b056321d27a6862f325e28c3"
+    sha256 cellar: :any, x86_64_linux:      "35a8997702a02d6b956f01a5ae4400356df61d195f7f1e39682648139d44e84e"
   end
 
   # for pcre_compile

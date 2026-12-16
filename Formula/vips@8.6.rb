@@ -10,7 +10,7 @@ class VipsAT86 < AbstractPhpExtension
   homepage "https://github.com/libvips/php-vips-ext"
   url "https://pecl.php.net/get/vips-1.0.13.tgz"
   sha256 "4e655843e5ee8150c927c10853dfa0d2a3b924bc2453ed8fb5e5a2a90e686f8f"
-  revision 5
+  revision 6
   head "https://github.com/libvips/php-vips-ext.git", branch: "master"
   license "MIT"
 
@@ -21,11 +21,12 @@ class VipsAT86 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "accf6ffc2c3fb2df8a0d6707415ec4e096e92ac095ec20934bfccb50c1025513"
-    sha256 cellar: :any, arm64_tahoe:       "8a51d8a8bb6826904d2bd7b0cd754e2112f46ece650f50af83c1aed24ba331f8"
-    sha256 cellar: :any, arm64_sequoia:     "1304ae3a6d710a29c5248fb031d59916f4634a3f3c5c41469acd01724649f5b5"
-    sha256 cellar: :any, arm64_linux:       "2b0cce076794324275497916951a265831025e01dfa0b71ce0eb48b509e27c71"
-    sha256 cellar: :any, x86_64_linux:      "d4bf56f0bbc306dddf7f7d03fcddae9eac5fdaa6a4748b852e34e276099ef216"
+    manifest_sha256 "33a15cb2da9ffdb33849f05f8f420d3dfbf77d686fd7a15a8c37cd251a11c7a4"
+    sha256 cellar: :any, arm64_golden_gate: "6c2817fb646cbcb098d25a3ca38a6b8e633c7202d792be94105ee21c03d2bdd6"
+    sha256 cellar: :any, arm64_tahoe:       "5bb50b598e46d03aeb9fb55f99a6da07c38932981f21a46eeba289187827ed95"
+    sha256 cellar: :any, arm64_sequoia:     "2ea286d5b7491227956102d3ea510b910d17c790fa76346c78d490cc10834e16"
+    sha256 cellar: :any, arm64_linux:       "0ea17d88839d3d568832ec1f4b54d64c7ca6e49ef8df4313825fe3d6c4ad6cac"
+    sha256 cellar: :any, x86_64_linux:      "00b9fc6af7efdd6b864ee526b2bfb325422196fe906452744bbd60eed1e12fab"
   end
 
   depends_on "gettext"
@@ -36,8 +37,9 @@ class VipsAT86 < AbstractPhpExtension
     args = %W[
       --with-vips=#{Utils::Path.formula_opt_prefix("vips")}
     ]
-    Dir.chdir "vips-#{version}"
+    Dir.chdir "vips-#{version}" if stable?
     inreplace "vips.c" do |s|
+      s.gsub! "vips_snprintf", "g_snprintf" if stable?
       s.gsub! "zval_dtor", "zval_ptr_dtor_nogc"
       s.gsub! "WRONG_PARAM_COUNT;", "zend_wrong_param_count(); RETURN_THROWS();"
       s.gsub! "zend_parse_parameter(0, call->argc - 1, &call->argv[call->argc - 1],\n" \
@@ -55,5 +57,9 @@ class VipsAT86 < AbstractPhpExtension
     prefix.install "modules/#{extension}.so"
     write_config_file
     add_include_files
+  end
+
+  test do
+    assert_match "Vips library version", shell_output("#{formula_opt_bin(php_formula)}/php --ri vips")
   end
 end

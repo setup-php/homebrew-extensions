@@ -10,7 +10,7 @@ class PeclHttpAT81 < AbstractPhpExtension
   homepage "https://github.com/m6w6/ext-http"
   url "https://pecl.php.net/get/pecl_http-4.3.1.tgz"
   sha256 "1512dc02fea2356c4df50113e00943b0b7fc99bb22d34d9f624b4662f1dad263"
-  revision 3
+  revision 4
   head "https://github.com/m6w6/ext-http.git", branch: "master"
   license "BSD-2-Clause"
 
@@ -21,16 +21,17 @@ class PeclHttpAT81 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "7a0983a04ef48f2b0de433492dcb186d93024637884cc75e0fa9786f5fab7595"
-    sha256 cellar: :any, arm64_tahoe:       "aaee23f9f4f576d0ae951e046a5c2e1faf473c629621c9f4097e71d5685a34cd"
-    sha256 cellar: :any, arm64_sequoia:     "01520ed3bdc65e3ff71785bb6e038ceecea4f485d383473275eae6819ccb2922"
-    sha256 cellar: :any, arm64_linux:       "bde5719cc12e415e4799afeb802dbad9e8dcd8619d0d417c8b63b047e1c30541"
-    sha256 cellar: :any, x86_64_linux:      "d8c0a235fd80fbbac824d5a18cdcec14f5312ff8cf9d18d4119a8c5036435a16"
+    manifest_sha256 "d41a525a56b34bfc8cf078c4f6cc18c9e74ca014bfe2f0b35c5894dbca1b3114"
+    sha256 cellar: :any, arm64_golden_gate: "5505747f4ab542eff4f419ccab151f3546e55e2f3266ee4cb3d23d9f0ac72e5b"
+    sha256 cellar: :any, arm64_tahoe:       "560ed7c6621e2adde2ee006ec4c33bc062d0fd45ae1ee2cbb9605ac0312d421a"
+    sha256 cellar: :any, arm64_sequoia:     "3b5c2214a2c4362efa80fc76e3044b00efef2f9d3f56b836bd3dbccdcefe5314"
+    sha256 cellar: :any, arm64_linux:       "09ff6e9fc4f3d8ffde9c02684826efb94c3ce4a375ac538a937eeff249eb30a1"
+    sha256 cellar: :any, x86_64_linux:      "778c1e34d8d6781d88c1ce5fe9c917e18c3ab8ce011e2492f1bb96ec2ced6ec1"
   end
 
   depends_on "brotli"
   depends_on "curl"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libevent"
   depends_on "libidn2"
   depends_on "openssl@4"
@@ -42,7 +43,7 @@ class PeclHttpAT81 < AbstractPhpExtension
   def install
     args = %W[
       --with-http
-      --with-http-libicu-dir=#{Utils::Path.formula_opt_prefix("icu4c")}
+      --with-http-libicu-dir=#{Utils::Path.formula_opt_prefix("icu4c@79")}
       --with-http-zlib-dir=#{Utils::Path.formula_opt_prefix("zlib")}
     ]
     extra_includes = %W[
