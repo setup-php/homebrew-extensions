@@ -10,6 +10,7 @@ class Mongodb1AT81 < AbstractPhpExtension
   homepage "https://github.com/mongodb/mongo-php-driver"
   url "https://pecl.php.net/get/mongodb-1.21.16.tgz"
   sha256 "ba40134364deb6e3b55ec5b0453589d5c6eb31217bb87f33c00380d053aecb2e"
+  revision 1
   head "https://github.com/mongodb/mongo-php-driver.git", branch: "v1.21"
   license "Apache-2.0"
 
@@ -20,16 +21,16 @@ class Mongodb1AT81 < AbstractPhpExtension
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    manifest_sha256 "2be884dcb840f7b201928393a577b6be2869e6c3efb142eff27273f65ea35ea5"
-    sha256 cellar: :any, arm64_golden_gate: "a0899750dae8e4f013e290f225c7a1c9cbbd2b4cb578028fe9cb9b082f72182c"
-    sha256 cellar: :any, arm64_tahoe:       "77aea09be1cf54f3b349c1717fb1070fa8fe3e3a9bf195737dd2d63683d6ef55"
-    sha256 cellar: :any, arm64_sequoia:     "235e3d3187c88a66192d55031734cb3c01ab84295bd4061c5bb6e65b6481eec3"
-    sha256 cellar: :any, arm64_linux:       "b11facb0f8cf5987ca9304280892067fd89890702ec80a507e6a3b4cb19c52ac"
-    sha256 cellar: :any, x86_64_linux:      "815e06da3bc6ffa1070d7061cc9e218d7f9b8b4a9739fa235ad06e081652973d"
+    manifest_sha256 "fd0f6ef747dda277f96c377a4ccf488535acba531132b05c632925a4a603a1f5"
+    sha256 cellar: :any, arm64_golden_gate: "e746f251d36b3ed3616fbb0253deea4dbc3c0174f2e5c6f4d2538c2c8b222867"
+    sha256 cellar: :any, arm64_tahoe:       "9ec13c55649ef1e420b6c7cbb85469eedf2f196649b8da0d71a3996fce917378"
+    sha256 cellar: :any, arm64_sequoia:     "5ec8421eced51f32ac008afb791c72c70e3894e0f38f80ebfd124c14ce523e61"
+    sha256 cellar: :any, arm64_linux:       "76b19339e479be0ca592a85c3e82ec509b738294cca9d17ac72a93234edded16"
+    sha256 cellar: :any, x86_64_linux:      "6e6ceda80882fdd0f5efbf91b6b628fbfcab2a80d437454cd639d385a626c3b8"
   end
 
   depends_on "cyrus-sasl"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "openssl@4"
   depends_on "snappy"
   depends_on "zlib"

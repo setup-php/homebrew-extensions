@@ -12,6 +12,7 @@ class FirebirdClient < Formula
   # 1. https://firebirdsql.org/en/interbase-public-license
   # 2. https://www.firebirdsql.org/en/initial-developer-s-public-license-version-1-0/
   license "Interbase-1.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -21,13 +22,12 @@ class FirebirdClient < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/shivammathur/extensions"
-    sha256 cellar: :any, arm64_golden_gate: "ad819c468593f0f46deaedb8fd2ac642c1a5c745abcbcab2407fd0470fcf86bb"
-    sha256 cellar: :any, arm64_tahoe:       "e3209c0ae065bd0700c65564c3bf1d441edceb1919f43e383e7afd5de4feb41c"
-    sha256 cellar: :any, arm64_sequoia:     "cd25b0bb1ee6178ca50ecaacb7bfd4cf5bb0553ad19a42d74e4d1d4ba39e368b"
-    sha256 cellar: :any, arm64_sonoma:      "021ec1d0d8b02acf893b94faccffd210c8a90b2181c41f917d18e514bf4f776b"
-    sha256 cellar: :any, sonoma:            "bf700db2f9e7574f4cfc4bc4f1d4aa855964d43c87d7d2a378995500577fdfc8"
-    sha256               arm64_linux:       "a47339eb6c6f06c69897742b80abf25fd664750387aae42b9a7f3892d24ccc60"
-    sha256               x86_64_linux:      "77d81e8a552f45d4aa1ddf94b3520e0ca6b697e34b61f136977ff5ee247531c3"
+    manifest_sha256 "2d2ddf0d773325b4f28cbdb4842c1676459e8a0431f29d15d5ea8f947b46ca33"
+    sha256 cellar: :any, arm64_golden_gate: "7bed7fcbd92c5ba24c8f93d87ef055616eddb9d0f18abe5c8b35d3451bdd87c7"
+    sha256 cellar: :any, arm64_tahoe:       "0ee17c88230c229589ae028b1df9aba6d5d7694410fd9e7f846eda58039b8c4c"
+    sha256 cellar: :any, arm64_sequoia:     "529b3823f38e15244316ede8ce2f0fc1cede0297050c85bbc99d2372f69a7e0d"
+    sha256               arm64_linux:       "a8d60fcf51ad73fc97ebbc4faf4b74f984328013a5888ec0facbbe0b809246db"
+    sha256               x86_64_linux:      "7fae4669216364de17cdec9424c9034ea3e1f0e7c5886ddc7d4ce61d2d4b2004"
   end
   depends_on "autoconf" => :build
   depends_on "automake" => :build
@@ -35,13 +35,13 @@ class FirebirdClient < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
   depends_on "boost"
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "libedit"
   depends_on "libtomcrypt"
   depends_on "libtommath"
 
   def install
-    icu_prefix = formula_opt_prefix("icu4c@78")
+    icu_prefix = formula_opt_prefix("icu4c@79")
     tommath_prefix = formula_opt_prefix("libtommath")
     tomcrypt_prefix = formula_opt_prefix("libtomcrypt")
     fb_build_lib = buildpath/"gen/Release/firebird/lib"
